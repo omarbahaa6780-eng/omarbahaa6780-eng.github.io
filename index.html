@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Box Agency is a marketing and media production agency in Cairo.">
+<title>Box Agency profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: black full-width bands, small kicker with rule above each bold heading, one light band */
+:root{--bg:#000;--panel:#0b0b0b;--fg:#fff;--mu:#ffffffb0;--line:#ffffff26;--sage:#8cc0a4;--light:#f7f7f7;--dark:#0c0c0c;--darkmu:#555;
+--f:'Montserrat',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.75 var(--f);overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.in{padding-left:max(20px,env(safe-area-inset-left,0px),calc((100vw - 1140px)/2));padding-right:max(20px,env(safe-area-inset-right,0px),calc((100vw - 1140px)/2))}
+section{padding-block:clamp(72px,9vw,120px)}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,38px);font-weight:800;line-height:1.3;max-width:24ch;margin-bottom:48px}
+.kick{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:18px}
+.kick::before{content:"";width:48px;height:1px;background:currentColor;flex:none}
+.load{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-content:center;text-align:center;letter-spacing:.4em;font-weight:600;animation:out .6s 1.6s forwards;pointer-events:none}
+.load i{display:block;height:1px;background:var(--fg);margin-block:14px;width:min(70vw,520px);animation:fill 1.5s ease forwards;transform-origin:left}
+.load small{font-size:11px}
+@keyframes fill{from{transform:scaleX(0)}}@keyframes out{to{opacity:0;visibility:hidden}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;height:80px;display:flex;justify-content:space-between;align-items:center;transition:background .3s}
+nav.solid,nav.open{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+nav img{height:52px;display:block}
+.tog{display:flex;align-items:center;gap:16px;background:none;border:0;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:8px 0}
+.tog span{width:30px;height:12px;border-block:2px solid;position:relative}
+.tog span::after{content:"";position:absolute;left:10px;right:0;top:3px;height:2px;background:currentColor}
+.menu[hidden]{display:none}
+.menu{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;padding-block:100px 40px}
+.menu a{font-size:clamp(30px,6vw,60px);font-weight:800;text-transform:uppercase;text-decoration:none;line-height:1.3;transition:color .25s,transform .25s}
+.menu a:hover{color:var(--sage);transform:translateX(12px)}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;overflow:hidden}
+.mos{position:absolute;inset:-3% -3% auto;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;filter:grayscale(1) brightness(.32);animation:pan 24s ease-in-out infinite alternate}
+.mos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+@keyframes pan{to{transform:translateY(-40px) scale(1.04)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 10%,#000b 45%,#0004),linear-gradient(#0008,#0000 30%,#0000 65%,#000)}
+.hero>.in{position:relative;z-index:1;width:100%;padding-block:120px 80px}
+.hero h1{font-size:clamp(44px,8.6vw,108px);font-weight:700;line-height:1.05;text-transform:uppercase}
+.hero .kick{color:var(--mu)}
+.hero .sub{max-width:46ch;color:var(--mu);margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:18px;margin-top:36px;padding:10px 32px 10px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;transition:border-color .3s}
+.btn b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--fg);color:var(--bg);letter-spacing:0;transition:background .3s}
+.btn:hover{border-color:var(--sage)}.btn:hover b{background:var(--sage)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;align-items:center}
+.about h2{margin-bottom:24px}.about p.t{color:var(--mu)}
+.yrs{display:flex;align-items:center;gap:20px;margin-top:36px;text-transform:uppercase;font-size:13px;line-height:1.5;letter-spacing:.06em}
+.yrs b{font-size:clamp(70px,9vw,110px);font-weight:800;line-height:1}
+.about img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.svc{background:var(--panel);border:1px solid #ffffff14;padding:48px 24px;text-align:center;transition:border-color .3s,transform .3s}
+.svc:hover{border-color:var(--sage);transform:translateY(-6px)}
+.svc svg{width:44px;height:44px;fill:none;stroke:var(--fg);stroke-width:1.2;stroke-linejoin:round}
+.svc h3{font-size:15px;letter-spacing:.14em;margin-block:22px 12px}
+.svc p{color:var(--mu);font-size:13px}
+.row{overflow:hidden;margin-bottom:20px}
+.row div{display:flex;width:max-content;animation:mv 60s linear infinite}
+.row+.row div{animation-direction:reverse}
+.row img{width:clamp(108px,13vw,164px);aspect-ratio:1;border-radius:16px;border:1px solid #ffffff2b;object-fit:cover;margin-right:20px}
+@keyframes mv{to{transform:translateX(-50%)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 36px}
+.bar button{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 22px;font-size:12px;font-weight:600;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;background:var(--panel)}
+.card img{width:100%;height:100%;object-fit:cover;filter:brightness(.75);transition:transform .9s,filter .5s}
+.card:hover img,.card:focus-visible img{transform:scale(1.07);filter:brightness(.95)}
+.card img[src*="/k-"],.card:hover img[src*="/k-"],.card:focus-visible img[src*="/k-"]{filter:none}
+.card div{position:absolute;inset:auto 0 0;padding:70px 20px 18px;background:linear-gradient(#0000,#000e)}
+.card h3{font-size:clamp(14px,1.8vw,21px);font-weight:700;text-transform:uppercase;line-height:1.3}
+.card p{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-top:4px}
+.light{background:var(--light);color:var(--dark)}
+.light .kick{color:var(--darkmu)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center}
+.case+.case{margin-top:72px}
+.case:nth-of-type(even) img{order:2}
+.case img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.case small{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--darkmu)}
+.case h3{font-size:clamp(20px,2.4vw,30px);font-weight:800;line-height:1.35;margin-block:8px 14px}
+.case p{color:var(--darkmu)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(38px,7vw,86px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats div{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mv div{background:var(--panel);border:1px solid #ffffff14;padding:44px 32px}
+.mv h3{letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--sage);margin-bottom:14px}
+.mv p{color:var(--mu)}
+.cta{text-align:center;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(30px,6vw,68px);margin-inline:auto;max-width:18ch;margin-bottom:0;text-transform:uppercase}
+.cta .btn{margin-top:40px}
+footer{border-top:1px solid var(--line);padding-block:56px 110px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+footer img{height:128px;width:128px;border-radius:16px}
+footer a,footer .v{user-select:all;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+footer small{display:block;color:var(--mu);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+footer>div{min-width:0}
+.copy{display:block;margin-top:10px;background:none;border:1px solid var(--line);border-radius:99px;padding:5px 16px;font-size:11px;cursor:pointer}
+.wa{position:fixed;z-index:14;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--sage);color:var(--bg);display:grid;place-items:center}
+.wa svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(max-width:900px){.about,.case,.mv{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) img{order:0}.svcs,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mos{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.svcs,.stats{grid-template-columns:minmax(0,1fr)}.card div{padding:50px 12px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.load{display:none}html{scroll-behavior:auto}.row div{flex-wrap:wrap;width:auto;gap:12px 0;justify-content:center}.row .dup{display:none}}
+</style>
+</head>
+<body>
+
+<div class="load" aria-hidden="true"><img src="boxlogo.jpg" alt="" style="width:min(56vw,240px);border-radius:20px;margin-inline:auto;display:block"><i></i><small>LOADING</small></div>
+<nav class="in"><a href="#top"><img src="boxmark.png" alt="Box Agency"></a><button type="button" class="tog" id="tog" aria-expanded="false" aria-controls="menu"><span></span><em id="lbl" style="font-style:normal">Menu</em></button></nav>
+<div class="menu in" id="menu" hidden><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#cases">Case stories</a><a href="#contact">Contact</a></div>
+<header class="hero" id="top"><div class="mos" aria-hidden="true"><img src="c02.jpg" alt=""><img src="c05.jpg" alt=""><img src="c10.jpg" alt=""><img src="c15.jpg" alt=""><img src="c16.jpg" alt=""><img src="k-casio.jpg" alt=""><img src="c17.jpg" alt=""><img src="c22.jpg" alt=""><img src="c23.jpg" alt=""><img src="c26.jpg" alt=""><img src="k-fabric.jpg" alt=""><img src="c28.jpg" alt=""><img src="k-hb.jpg" alt=""><img src="k-her.jpg" alt=""><img src="k-jude.jpg" alt=""><img src="c36.jpg" alt=""><img src="lcw.jpg" alt=""><img src="c43.jpg" alt=""><img src="c01.jpg" alt=""><img src="c04.jpg" alt=""><img src="c13.jpg" alt=""><img src="c18.jpg" alt=""><img src="c19.jpg" alt=""><img src="c20.jpg" alt=""></div><div class="in">
+<p class="kick">Marketing that builds brands</p><h1>Box Agency</h1>
+<p class="sub">A marketing and media production agency in Cairo. Branding, social media, production and performance under one roof.</p>
+<a class="btn" href="#work"><b>›</b>Our work</a></div></header>
+<section class="in about" id="about"><div><p class="kick">About us</p><h2>Turning ideas into brands people remember</h2><p class="t">Since 2018 Box Agency has combined content, performance and business strategy to build structured marketing systems with measurable results.</p><div class="yrs"><b>8</b><span>Years of<br>experience</span></div></div><img src="ikea.jpg" alt="IKEA billboard campaign"></section>
+<section aria-label="Clients" style="padding-top:0"><div class="in"><p class="kick">Our clients</p><h2>Proud to have worked with leading brands</h2></div><div class="row"><div><img src="g-lcw.jpg" alt="LC Waikiki"><img src="g-karak.jpg" alt="Karak Boy"><img src="g-btech.jpg" alt="B.TECH"><img src="g-ikea.jpg" alt="IKEA"><img src="g-casio.jpg" alt="Casio"><img src="g-deli.jpg" alt="Deli"><img src="g-xiaomi.jpg" alt="Xiaomi"><img src="g-fabric.jpg" alt="Fabric Tales"><img src="g-jude.jpg" alt="Jude"><img src="g-azouz.jpg" alt="Azouz"><img src="g-redgoat.jpg" alt="Red Goat"><img src="g-sedra.jpg" alt="Sedra"><img src="g-etoile.jpg" alt="Etoile Patisserie"><img src="g-mandazi.jpg" alt="Mandazi"><img src="g-burger.jpg" alt="Burger Republic"><img src="g-qluby.jpg" alt="El Qluby"><img src="g-sobia.jpg" alt="Sobia El Rahmany"><img src="g-galal.jpg" alt="Galal Coffee"><img src="g-saytara.jpg" alt="Koshary Saytara"><img src="g-929.jpg" alt="929 Specialty Coffee"><img src="g-gshock.jpg" alt="G-Shock"><img src="g-danone.jpg" alt="Danone"><img class="dup" src="g-lcw.jpg" alt=""><img class="dup" src="g-karak.jpg" alt=""><img class="dup" src="g-btech.jpg" alt=""><img class="dup" src="g-ikea.jpg" alt=""><img class="dup" src="g-casio.jpg" alt=""><img class="dup" src="g-deli.jpg" alt=""><img class="dup" src="g-xiaomi.jpg" alt=""><img class="dup" src="g-fabric.jpg" alt=""><img class="dup" src="g-jude.jpg" alt=""><img class="dup" src="g-azouz.jpg" alt=""><img class="dup" src="g-redgoat.jpg" alt=""><img class="dup" src="g-sedra.jpg" alt=""><img class="dup" src="g-etoile.jpg" alt=""><img class="dup" src="g-mandazi.jpg" alt=""><img class="dup" src="g-burger.jpg" alt=""><img class="dup" src="g-qluby.jpg" alt=""><img class="dup" src="g-sobia.jpg" alt=""><img class="dup" src="g-galal.jpg" alt=""><img class="dup" src="g-saytara.jpg" alt=""><img class="dup" src="g-929.jpg" alt=""><img class="dup" src="g-gshock.jpg" alt=""><img class="dup" src="g-danone.jpg" alt=""></div></div><div class="row"><div><img src="g-harley.jpg" alt="Harley-Davidson"><img src="g-asmyn.jpg" alt="Asmyn"><img src="g-davanti.jpg" alt="Davanti"><img src="g-hb.jpg" alt="HB Shop"><img src="g-her.jpg" alt="Her"><img src="g-gawad.jpg" alt="Gawad"><img src="g-maxgym.jpg" alt="Max Gym"><img src="g-blackcloset.jpg" alt="The Black Closet"><img src="g-boho.jpg" alt="Boho"><img src="g-3e.jpg" alt="3E Egyptian Co. for Engineering Equipment"><img src="g-ctrips.jpg" alt="C-Trips"><img src="g-lemarche.jpg" alt="Le Marche"><img src="g-harvest.jpg" alt="Harvest Foods"><img src="g-taqa.jpg" alt="TAQA Petroleum"><img src="g-m2.jpg" alt="M2 Developments"><img src="g-newplan.jpg" alt="New Plan Developments"><img src="g-memaar.jpg" alt="Memaar Al Morshedy"><img src="g-nest.jpg" alt="Nest"><img src="g-tato.jpg" alt="TA-TO"><img src="g-tijan.jpg" alt="Tijan"><img src="g-up2u.jpg" alt="Up2U"><img class="dup" src="g-harley.jpg" alt=""><img class="dup" src="g-asmyn.jpg" alt=""><img class="dup" src="g-davanti.jpg" alt=""><img class="dup" src="g-hb.jpg" alt=""><img class="dup" src="g-her.jpg" alt=""><img class="dup" src="g-gawad.jpg" alt=""><img class="dup" src="g-maxgym.jpg" alt=""><img class="dup" src="g-blackcloset.jpg" alt=""><img class="dup" src="g-boho.jpg" alt=""><img class="dup" src="g-3e.jpg" alt=""><img class="dup" src="g-ctrips.jpg" alt=""><img class="dup" src="g-lemarche.jpg" alt=""><img class="dup" src="g-harvest.jpg" alt=""><img class="dup" src="g-taqa.jpg" alt=""><img class="dup" src="g-m2.jpg" alt=""><img class="dup" src="g-newplan.jpg" alt=""><img class="dup" src="g-memaar.jpg" alt=""><img class="dup" src="g-nest.jpg" alt=""><img class="dup" src="g-tato.jpg" alt=""><img class="dup" src="g-tijan.jpg" alt=""><img class="dup" src="g-up2u.jpg" alt=""></div></div></section>
+<section class="in" id="services" style="padding-top:0"><p class="kick">Our services</p><h2>Everything your brand needs to compete</h2><div class="svcs"><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5"/></svg><h3>Branding</h3><p>Brand story, identity, visual direction and launch assets.</p></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10h8"/></svg><h3>Social media</h3><p>Strategy, content calendars, design and writing.</p></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v11H3z M15 11l6-3v9l-6-3"/></svg><h3>Production</h3><p>Photoshoots, reels, drone and event coverage.</p></div><div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10 M10 20V4 M16 20v-7 M3 20h18"/></svg><h3>Performance</h3><p>Media buying tied to business results.</p></div></div></section>
+
+<section class="in" id="work"><p class="kick">Our work</p><h2>Explore the brands we've worked on</h2><div class="bar" id="bar"></div><div class="grid" id="grid"></div></section>
+<section class="in light" id="cases"><p class="kick">Case stories</p><h2>Results under real deadlines</h2>
+<article class="case" id="ikea"><img src="ikea.jpg" alt="IKEA billboard"><div><small>IKEA</small><h3>120 billboards in 72 hours</h3><p>An urgent nationwide rollout, with every billboard live in under three days.</p></div></article>
+<article class="case"><img src="lcw.jpg" alt="LC Waikiki shoot"><div><small>LC Waikiki</small><h3>Eid and Ramadan in 48 hours</h3><p>Casting, locations, creative direction, production and content. The campaign ran in Egypt, Iraq and Tunisia.</p></div></article>
+<article class="case" id="azouz"><img src="azouz.jpg" alt="Azouz"><div><small>Azouz</small><h3>Organic growth, no paid ads</h3><p>Educational, hook-driven content. In one year TikTok became a major source of leads.</p></div></article></section>
+<div class="in"><section class="stats"><div><b>2018</b>Where it began</div><div><b>120</b>Billboards in 72 hours</div><div><b>3</b>Countries with LC Waikiki</div></section></div>
+<section class="in mv"><div><h3>Mission</h3><p>To be a true growth partner: understand each client's challenges, align with their goals and build marketing that drives measurable results.</p></div><div><h3>Vision</h3><p>To become one of the region's most trusted marketing partners, known for real impact and long-term thinking.</p></div></section>
+<section class="in cta" id="contact"><h2>Ready to grow your brand?</h2><a class="btn" href="https://wa.me/201069778306" target="_blank" rel="noopener"><b>›</b>Let's talk</a></section>
+<footer class="in"><img src="boxlogo.jpg" alt="Box Agency"><div><small>Phone and WhatsApp</small><span class="v">01069778306</span><button type="button" class="copy" data-c="01069778306">Copy number</button></div><div><small>Email</small><span class="v">omarbahaa@boxagencyeg.com</span><button type="button" class="copy" data-c="omarbahaa@boxagencyeg.com">Copy email</button></div><div><small>Location</small><span>Cairo, Egypt</span></div></footer>
+<a class="wa" href="https://wa.me/201069778306" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10.5h8"/></svg></a>
+<script>
+try{history.scrollRestoration='manual'}catch(e){}
+try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+let moved=false;['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,()=>moved=true,{once:true,passive:true}));
+const toTop=()=>{if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);[300,900,1700].forEach(t=>setTimeout(toTop,t));
+const D=[{"n":"LC Waikiki","u":"https://drive.google.com/drive/folders/1cGc0doGwEOxR1EjJKN9oTzuq9CjOkUty","c":"lcw.jpg","s":"Fashion"},{"n":"Karak Boy","u":"https://drive.google.com/drive/folders/1m9UJS99a7RUrV_7GXi6NfLeefEQ_6Q3g","c":"c36.jpg","s":"Food & beverage"},{"n":"B.TECH","u":"https://drive.google.com/drive/folders/1etSLGJ6EchOLn52EwT7HcvlPYnZo6Yqv","c":"k-btech.jpg","s":"Electronics"},{"n":"IKEA","u":"#ikea","c":"k-ikea.jpg","s":""},{"n":"Casio","u":"https://drive.google.com/drive/folders/1vPqyIg0ye61PqlXUydLZPBhrwlWqc-fc","c":"k-casio.jpg","s":"Event coverage"},{"n":"Deli","u":"https://drive.google.com/drive/folders/172afu6MLeNZ84JRqX92NPnxMnTpHjgiq","c":"c23.jpg","s":"Event coverage"},{"n":"Xiaomi","u":"https://drive.google.com/drive/folders/1-4y8p2DSZWD2cBrRhZFyOGnMX2Qn2hvQ","c":"k-xiaomi.jpg","s":"Electronics"},{"n":"Fabric Tales","u":"https://drive.google.com/drive/folders/1c6xILM-A8EvIYwJTixDw5jFRXD-anPhT","c":"k-fabric.jpg","s":"Fashion"},{"n":"Jude","u":"https://drive.google.com/drive/folders/11Qi1_-A8Z3z0eDoMX2Bm-a7gbuO4l30z","c":"k-jude.jpg","s":"Fashion"},{"n":"Azouz","u":"#azouz","c":"azouz.jpg","s":""},{"n":"Red Goat","u":"https://www.instagram.com/redgoat.eg/","c":"f-redgoat.jpg","s":"Food & beverage"},{"n":"Sedra","u":"https://www.facebook.com/sedraegypt/","c":"f-sedra.jpg","s":"Food & beverage"},{"n":"Etoile Patisserie","u":"https://www.facebook.com/EtoileEgy/","c":"f-etoile.jpg","s":"Food & beverage"},{"n":"Mandazi","u":"https://www.instagram.com/mandazi.eg/","c":"f-mandazi.jpg","s":"Food & beverage"},{"n":"The Hat","u":"https://drive.google.com/drive/folders/1Xsb9zuD7R-jLxHeFyAESJmBw1LamBcrP","c":"f-hat.jpg","s":"Food & beverage"},{"n":"Burger Republic","u":"https://www.instagram.com/burger__republic/","c":"f-burger.jpg","s":"Food & beverage"},{"n":"El Qluby","u":"https://www.instagram.com/elqaluby.restaurant/","c":"f-qluby.jpg","s":"Food & beverage"},{"n":"Sobia El Rahmany","u":"https://www.facebook.com/SOBIAELRAHMANY","c":"f-sobia.jpg","s":"Food & beverage"},{"n":"Analog","u":"https://drive.google.com/drive/folders/1JlKugjqBvL8Nd7X1M7KLFSMHoogrBmA2","c":"c02.jpg","s":"Event coverage"},{"n":"Asmyn","u":"https://drive.google.com/drive/folders/1kbzEL9WaHd7qOLk9CBiZ27t7IR1zmQ_4","c":"c05.jpg","s":"Fashion"},{"n":"Black Closet","u":"https://drive.google.com/drive/folders/1xy4qlWbZDhyjFLK8dOgqrgumpnUtKs71","c":"c10.jpg","s":"Fashion"},{"n":"Camo","u":"https://drive.google.com/drive/folders/1Uu6sPcRG1tAv2ckU-6JgP3QDj9Sik8ZI","c":"c15.jpg","s":"Fashion"},{"n":"Capio","u":"https://drive.google.com/drive/folders/17NQoeeVbFKVcb4elo1NhQ9C1xyz4hklD","c":"c16.jpg","s":"Fashion"},{"n":"Clever","u":"https://drive.google.com/drive/folders/1Mt_eUMNN1hcyS9CQOeweNZaJbg2CJgr0","c":"c17.jpg","s":"Fashion"},{"n":"Davinti","u":"https://drive.google.com/drive/folders/1sDnxvMbXlsXsCMtSiiQiTzTWNxwUo_eg","c":"c22.jpg","s":"Fashion"},{"n":"Eagle Group","u":"https://drive.google.com/drive/folders/15DS0tmxiNtyulKIW2Lc9sjkl8MwuyQMq","c":"c26.jpg","s":""},{"n":"G Shock","u":"https://drive.google.com/drive/folders/1PrPy_Gy-78owODADOEwLkw9qXjGvjeWJ","c":"c28.jpg","s":"Electronics"},{"n":"HB Shop","u":"https://drive.google.com/drive/folders/1V0IXWMT5baLWAzw0YPFYaSEQZ5wY9LYb","c":"k-hb.jpg","s":"Fashion"},{"n":"Her","u":"https://drive.google.com/drive/folders/1NTT5n9Mo05FLXX9I1SMbeiz8GIfsCgxL","c":"k-her.jpg","s":"Fashion"},{"n":"Mo Salah","u":"https://drive.google.com/drive/folders/1pCCq7p-HQwZYMGeCimQSTkL6qrMrdVUN","c":"c43.jpg","s":"Food & beverage"},{"n":"Am.pm","u":"https://drive.google.com/drive/folders/1ju_LSrgFtCltfnQpyUFCuls7C5VMeKFT","c":"c01.jpg","s":""},{"n":"ASHRAF","u":"https://drive.google.com/drive/folders/1HjHR3V3Z9-trUF580hze15xXtWeE_2pt","c":"c04.jpg","s":""},{"n":"C Trip","u":"https://drive.google.com/drive/folders/1OaEUCN1g0s3ytnnrld0uyIo5VmRIYVI3","c":"c13.jpg","s":""},{"n":"Cubic","u":"https://drive.google.com/drive/folders/1YQCiKRQ7vnRiEVRNfxmo_1oiBPViKc5V","c":"c18.jpg","s":"Event coverage"},{"n":"Cupa","u":"https://drive.google.com/drive/folders/1XHp-2PQP3ctemjP14o0EbBuDiIEcPPQc","c":"c19.jpg","s":""},{"n":"D Emad","u":"https://drive.google.com/drive/folders/14cJYLHD8prBKgUm6HaTCf5C6n2a7Hhtd","c":"c20.jpg","s":""},{"n":"Gawad","u":"https://drive.google.com/drive/folders/1cFf14oavg0ti1hE30mRdW4McOYake--o","c":"gawad.jpg","s":"Event coverage"},{"n":"Harvey","u":"https://drive.google.com/drive/folders/10bJ-mGUbphiOLO0UtwJHjmJmiktjTpbh","c":"c30.jpg","s":""},{"n":"Le Marche","u":"https://drive.google.com/drive/folders/1BFx7b1P6n4dt2DLZ4Ikkf-1AElSUA6KJ","c":"c37.jpg","s":"Event coverage"},{"n":"Max Group","u":"https://drive.google.com/drive/folders/12oz3szYs0ixEMvi4h1lKqpm3nO9IT0HF","c":"c39.jpg","s":""},{"n":"Metpack","u":"https://drive.google.com/drive/folders/1LZ3eBxdlUUwxRUkgqfsI6iv9Fj0Ua8bS","c":"c42.jpg","s":""}],$=id=>document.getElementById(id),g=$('grid'),bar=$('bar');let f='All';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function draw(){g.textContent='';D.filter(x=>f==='All'||x.s===f).forEach(x=>{const a=el('a','card');a.href=x.u;const here=x.u[0]==='#';if(!here){a.target='_blank';a.rel='noopener'}const i=new Image();i.src=x.c;i.alt=x.n;i.loading='lazy';const d=el('div');d.append(el('h3','',x.n),el('p','',here?'View case story ↓':'View project ↗'));a.append(i,d);g.append(a)})}
+['All','Fashion','Food & beverage','Electronics','Event coverage'].forEach(n=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',n===f);b.onclick=()=>{f=n;[...bar.children].forEach(e=>e.setAttribute('aria-pressed',e===b));draw()};bar.append(b)});draw();
+const nav=document.querySelector('nav'),menu=$('menu'),tog=$('tog');
+function open(o){menu.hidden=!o;nav.classList.toggle('open',o);tog.setAttribute('aria-expanded',o);$('lbl').textContent=o?'Close':'Menu'}
+tog.onclick=()=>open(menu.hidden);menu.onclick=e=>{if(e.target.tagName==='A')open(false)};addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const sc=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+document.querySelectorAll('[data-c]').forEach(b=>{const t=b.textContent;b.onclick=()=>{const sel=()=>getSelection().selectAllChildren(b.previousElementSibling);navigator.clipboard?navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1500)},sel):sel()}});
+</script>
+
+</body>
+</html>
